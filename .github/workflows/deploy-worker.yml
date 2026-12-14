@@ -18,18 +18,34 @@ jobs:
       - name: Check out YapYard
         uses: actions/checkout@v4
 
+      - name: Check whether free Cloudflare setup is complete
+        id: config
+        shell: bash
+        env:
+          CF_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CF_ACCOUNT: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: |
+          if [ -z "$CF_TOKEN" ] || [ -z "$CF_ACCOUNT" ] || grep -q "PASTE_YOUR_NEW_D1_DATABASE_ID_HERE" cloudflare/worker/wrangler.toml; then
+            echo "ready=false" >> "$GITHUB_OUTPUT"
+            echo "Cloudflare setup is not complete. Skipping deployment without making changes."
+          else
+            echo "ready=true" >> "$GITHUB_OUTPUT"
+          fi
+
       - name: Apply database migrations (free D1 database)
+        if: steps.config.outputs.ready == 'true'
         uses: cloudflare/wrangler-action@v4
         with:
-          apiToken: \${{ secrets.CLOUDFLARE_API_TOKEN }}
-          accountId: \${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
           workingDirectory: "cloudflare/worker"
           command: d1 migrations apply yapyard-db --remote
 
       - name: Deploy YapYard API
+        if: steps.config.outputs.ready == 'true'
         uses: cloudflare/wrangler-action@v4
         with:
-          apiToken: \${{ secrets.CLOUDFLARE_API_TOKEN }}
-          accountId: \${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
           workingDirectory: "cloudflare/worker"
           command: deploy
