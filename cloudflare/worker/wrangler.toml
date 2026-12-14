@@ -1,0 +1,24 @@
+name = "yapyard-api"
+main = "src/index.js"
+compatibility_date = "2026-12-14"
+workers_dev = true
+
+[[d1_databases]]
+binding = "DB"
+database_name = "yapyard-db"
+database_id = "PASTE_YOUR_NEW_D1_DATABASE_ID_HERE"
+migrations_dir = "migrations"
+
+[[durable_objects.bindings]]
+name = "CHAT_ROOMS"
+class_name = "ChatRoom"
+
+[[migrations]]
+tag = "v1"
+new_sqlite_classes = ["ChatRoom"]
+
+[vars]
+FRONTEND_ORIGIN = "https://yeoldmutantcarp.github.io"
+
+[triggers]
+crons = ["0 2 * * *"]
