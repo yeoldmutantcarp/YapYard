@@ -1,0 +1,7 @@
+{
+  "name": "yapyard",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "A public, moderated-by-owner live chat garden."
+}
