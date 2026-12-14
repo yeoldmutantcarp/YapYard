@@ -1,0 +1,35 @@
+name: Deploy YapYard chat backend
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "cloudflare/worker/**"
+      - ".github/workflows/deploy-worker.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out YapYard
+        uses: actions/checkout@v4
+
+      - name: Apply database migrations (free D1 database)
+        uses: cloudflare/wrangler-action@v4
+        with:
+          apiToken: \${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: \${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          workingDirectory: "cloudflare/worker"
+          command: d1 migrations apply yapyard-db --remote
+
+      - name: Deploy YapYard API
+        uses: cloudflare/wrangler-action@v4
+        with:
+          apiToken: \${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: \${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          workingDirectory: "cloudflare/worker"
+          command: deploy
