@@ -6,7 +6,7 @@ workers_dev = true
 [[d1_databases]]
 binding = "DB"
 database_name = "yapyard-db"
-database_id = "PASTE_YOUR_NEW_D1_DATABASE_ID_HERE"
+database_id = "424bab75-0c1d-416e-9978-4f8d2055f96c"
 migrations_dir = "migrations"
 
 [[durable_objects.bindings]]
