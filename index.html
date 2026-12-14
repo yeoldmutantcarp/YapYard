@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#171b34">
+  <meta name="description" content="YapYard is a friendly public chat with live topic rooms. Drop in, say hi and meet people.">
+  <title>YapYard — the public chat garden</title>
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <script type="module" src="app.js"></script>
+</head>
+<body>
+  <div class="grain" aria-hidden="true"></div>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <a class="brand" href="#" aria-label="YapYard home">
+        <span class="brand-mark"><span></span><span></span><span></span></span>
+        <span class="brand-name">yap<span>yard</span><small>THE OPEN CHAT GARDEN</small></span>
+      </a>
+      <div class="sidebar-label">YOUR SPACE</div>
+      <button class="profile-card" id="edit-name" type="button">
+        <span class="avatar avatar-self" id="my-avatar">Y</span>
+        <span class="profile-copy"><strong id="my-name">Visitor</strong><small>Change your nickname</small></span>
+        <span class="edit-mark">↗</span>
+      </button>
+      <div class="sidebar-label rooms-heading">HANGOUT SPOTS <span>✳</span></div>
+      <nav class="room-list" id="room-list" aria-label="Chat rooms">
+        <button class="room-link active" data-room="lobby"><span class="room-emoji">🌱</span><span class="room-title">The Lobby</span><span class="room-count" id="count-lobby">—</span></button>
+        <button class="room-link" data-room="gaming"><span class="room-emoji">🕹️</span><span class="room-title">Gaming</span><span class="room-count" id="count-gaming">—</span></button>
+        <button class="room-link" data-room="art"><span class="room-emoji">🎨</span><span class="room-title">Art & making</span><span class="room-count" id="count-art">—</span></button>
+        <button class="room-link" data-room="music"><span class="room-emoji">🎧</span><span class="room-title">Music</span><span class="room-count" id="count-music">—</span></button>
+        <button class="room-link" data-room="questions"><span class="room-emoji">💡</span><span class="room-title">Questions</span><span class="room-count" id="count-questions">—</span></button>
+        <button class="room-link" data-room="off-topic"><span class="room-emoji">🪁</span><span class="room-title">Off-topic</span><span class="room-count" id="count-off-topic">—</span></button>
+      </nav>
+      <div class="sidebar-spacer"></div>
+      <div class="sidebar-note">
+        <span class="note-spark">✳</span>
+        <strong>Good vibes grow here.</strong>
+        <p>Be kind, keep it friendly, and let everyone join the conversation.</p>
+      </div>
+      <div class="sidebar-bottom"><span class="status-dot"></span> A LITTLE CORNER OF THE INTERNET <span class="version">v1.0</span></div>
+    </aside>
+
+    <main class="main-area">
+      <header class="topbar">
+        <button class="mobile-menu icon-button" id="menu-toggle" aria-label="Open menu">☰</button>
+        <div class="breadcrumb"><span>YAPYARD</span><b>/</b><strong id="breadcrumb-room">THE LOBBY</strong></div>
+        <div class="top-actions">
+          <span class="online-pill"><i></i><strong id="online-total">0</strong> hanging out</span>
+          <button class="icon-button theme-button" id="theme-toggle" type="button" aria-label="Toggle colour theme">☼</button>
+        </div>
+      </header>
+
+      <section class="welcome-banner">
+        <div class="welcome-copy">
+          <div class="eyebrow"><span class="eyebrow-dot"></span> YOUR DAILY DOSE OF INTERNET</div>
+          <h1>Pull up a chair.<br><em>Let's yap.</em></h1>
+          <p>A little place to meet, chat and share the stuff you're into.</p>
+          <div class="welcome-tags"><span>✳ OPEN TO EVERYONE</span><span>✳ NO DMS, JUST ROOMS</span></div>
+        </div>
+        <div class="banner-art" aria-hidden="true">
+          <div class="art-sun"></div><div class="art-orbit orbit-one"></div><div class="art-orbit orbit-two"></div>
+          <div class="art-planet"></div><div class="art-leaf leaf-one">✳</div><div class="art-leaf leaf-two">✿</div>
+          <div class="art-caption">SAY<br>HELLO!</div>
+          <div class="art-sticker">GOOD<br>VIBES<br>ONLY</div>
+        </div>
+        <div class="banner-index">01 <span>—</span> COMMUNITY</div>
+      </section>
+
+      <section class="chat-layout">
+        <div class="chat-column">
+          <div class="room-header">
+            <div class="room-heading-wrap">
+              <div class="room-icon" id="active-room-icon">🌱</div>
+              <div><div class="room-kicker">YOU'RE HANGING OUT IN</div><h2 id="active-room-name">The Lobby</h2></div>
+            </div>
+            <div class="room-header-right"><span class="room-live"><i></i> LIVE ROOM</span><span class="room-topic" id="room-topic">The place to say hello.</span></div>
+          </div>
+
+          <div class="feed-toolbar">
+            <div><strong>THE CONVERSATION</strong><span id="message-total">Latest messages</span></div>
+            <label class="search-box"><span>⌕</span><input id="message-search" type="search" placeholder="Find a message..." aria-label="Search loaded messages"></label>
+          </div>
+
+          <div class="message-feed" id="message-feed" aria-live="polite" aria-label="Room messages">
+            <div class="loading-state"><span class="loading-orbit"></span><strong>Warming up the chat garden…</strong><small>Getting the room ready.</small></div>
+          </div>
+          <div class="feed-bottom"><span class="feed-line"></span><span>YOU'RE ALL CAUGHT UP</span><span class="feed-line"></span></div>
+
+          <form class="composer" id="message-form">
+            <div class="composer-top"><span class="composer-avatar" id="composer-avatar">Y</span><span>YAPPING AS <strong id="composer-name">VISITOR</strong></span><button type="button" id="composer-edit" class="text-button">CHANGE</button><span class="composer-spacer"></span><span class="char-counter" id="char-counter">0 / 320</span></div>
+            <div class="composer-input-row"><textarea id="message-input" maxlength="320" rows="1" placeholder="What's on your mind? Keep it kind…" aria-label="Write a public message"></textarea><button class="send-button" type="submit" id="send-button"><span>Send it</span><b>↗</b></button></div>
+            <div class="composer-foot"><span>↵ ENTER TO SEND</span><span>NO LINKS OR PERSONAL CONTACT DETAILS</span></div>
+          </form>
+          <div class="mobile-rooms" id="mobile-room-shortcuts"><span>QUICK HOPS</span><button data-room="lobby">🌱 Lobby</button><button data-room="gaming">🕹️ Gaming</button><button data-room="art">🎨 Art</button><button data-room="music">🎧 Music</button></div>
+        </div>
+
+        <aside class="right-rail">
+          <div class="rail-card room-guide">
+            <div class="rail-card-top"><span>✳ THE YARD GUIDE</span><span class="guide-icon">↗</span></div>
+            <h3>Make yourself<br>at home.</h3>
+            <p>Pick a room, find your people and join the conversation. It's that simple.</p>
+            <div class="guide-steps"><div><b>01</b><span>Choose a room</span></div><div><b>02</b><span>Say something nice</span></div><div><b>03</b><span>Keep the yap going</span></div></div>
+          </div>
+          <div class="rail-card room-rules">
+            <div class="rail-card-top"><span>THE HOUSE RULES</span><span>♡</span></div>
+            <h3>Keep it<br>kind, okay?</h3>
+            <ul><li><span>✳</span> Be respectful. No bullying or harassment.</li><li><span>✳</span> Keep personal details private.</li><li><span>✳</span> No spam, links or inappropriate content.</li><li><span>✳</span> Report anything that feels wrong.</li></ul>
+            <div class="rules-footer">A GOOD YARD IS A SAFE YARD.</div>
+          </div>
+          <div class="report-card"><span class="report-icon">⚑</span><div><strong>Something not right?</strong><p>Tap the flag on a message to report it.</p></div></div>
+          <div class="rail-footer">MADE FOR THE LOVE OF A GOOD CHAT <span>✳</span></div>
+        </aside>
+      </section>
+
+      <footer class="page-footer"><span>YAPYARD © 2026</span><span>AN OPEN CHAT GARDEN — GROW GOOD CONVERSATIONS.</span><button id="about-button" type="button">COMMUNITY NOTES ↗</button></footer>
+    </main>
+  </div>
+
+  <dialog class="modal" id="name-dialog">
+    <form method="dialog" class="modal-card" id="name-form">
+      <button class="modal-close" aria-label="Close" value="cancel">×</button>
+      <div class="modal-eyebrow">YOUR LITTLE INTERNET IDENTITY</div><div class="modal-icon">✳</div>
+      <h2>What should we<br>call you?</h2><p>Choose a nickname. Keep your real name and personal details private.</p>
+      <label class="field-label" for="nickname-input">YOUR NICKNAME</label>
+      <input id="nickname-input" class="modal-input" maxlength="20" minlength="2" autocomplete="nickname" placeholder="e.g. MossyMango" required>
+      <div class="modal-hint">2–20 characters · letters, numbers, spaces and _ only</div>
+      <button class="modal-submit" type="submit">That's me <span>↗</span></button>
+    </form>
+  </dialog>
+
+  <dialog class="modal" id="report-dialog">
+    <form method="dialog" class="modal-card" id="report-form">
+      <button class="modal-close" aria-label="Close" value="cancel">×</button>
+      <div class="modal-eyebrow">HELP KEEP THE YARD NICE</div><div class="modal-icon report-modal-icon">⚑</div>
+      <h2>Report a<br>message.</h2><p>Tell the moderators what seems wrong. Reports are private.</p>
+      <label class="field-label" for="report-reason">WHY ARE YOU REPORTING THIS?</label>
+      <select class="modal-input" id="report-reason"><option value="Bullying or harassment">Bullying or harassment</option><option value="Personal information">Personal information</option><option value="Spam or suspicious content">Spam or suspicious content</option><option value="Inappropriate content">Inappropriate content</option><option value="Something else">Something else</option></select>
+      <button class="modal-submit" type="submit">Send report <span>↗</span></button>
+    </form>
+  </dialog>
+
+  <dialog class="modal" id="about-dialog">
+    <div class="modal-card notes-card">
+      <button class="modal-close" id="close-about" aria-label="Close">×</button>
+      <div class="modal-eyebrow">A NOTE FROM THE YARD</div><div class="modal-icon">🌼</div>
+      <h2>A place for<br>good conversations.</h2>
+      <p>YapYard is a public community. Messages can be seen by anyone who visits. Don't share your full name, address, school, phone number, email, passwords or social accounts.</p>
+      <p>There are no private messages. Be thoughtful with strangers, report messages that break the rules, and leave any conversation that makes you uncomfortable.</p>
+      <button class="modal-submit" id="close-about-bottom" type="button">Got it <span>↗</span></button>
+    </div>
+  </dialog>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>
