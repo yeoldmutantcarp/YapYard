@@ -1,0 +1,53 @@
+name: Validate YapYard
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Check JavaScript syntax
+        run: |
+          node --check app.js
+          node --check admin.js
+          node --check cloudflare/worker/src/index.js
+      - name: Validate SQL schema with SQLite
+        run: |
+          python3 - <<'PY'
+          import sqlite3
+          from pathlib import Path
+          db = sqlite3.connect(":memory:")
+          db.executescript(Path("cloudflare/worker/migrations/0001_init.sql").read_text())
+          db.execute(
+              "INSERT INTO messages(room, username, session_id, message) VALUES (?, ?, ?, ?)",
+              ("lobby", "TestYapper", "00000000-0000-4000-8000-000000000001", "Hello from the schema test")
+          )
+          assert db.execute("SELECT count(*) FROM messages").fetchone()[0] == 1
+          assert db.execute("SELECT count(*) FROM reports").fetchone()[0] == 0
+          print("SQLite schema test passed.")
+          PY
+      - name: Validate Wrangler configuration
+        run: |
+          python3 - <<'PY'
+          import tomllib
+          from pathlib import Path
+          config = tomllib.loads(Path("cloudflare/worker/wrangler.toml").read_text())
+          assert config["name"] == "yapyard-api"
+          assert any(binding["binding"] == "DB" for binding in config["d1_databases"])
+          assert any(binding["name"] == "CHAT_ROOMS" for binding in config["durable_objects"]["bindings"])
+          print("Wrangler configuration parsed.")
+          PY
