@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#171b34">
+  <title>YapYard Moderator Desk</title>
+  <link rel="stylesheet" href="styles.css">
+  <style>
+    body{min-height:100vh}.admin-wrap{max-width:980px;margin:0 auto;padding:34px 22px}.admin-top{display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);padding-bottom:18px}.admin-brand{font:700 25px var(--display);letter-spacing:-1px}.admin-brand span{color:var(--purple)}.admin-back{color:var(--purple);font:10px var(--mono);text-decoration:none}.admin-intro{margin:35px 0 24px}.admin-intro small{font:10px var(--mono);letter-spacing:1.2px;color:#8b86cf}.admin-intro h1{font:700 36px var(--display);letter-spacing:-1.7px;margin:9px 0}.admin-intro p{color:var(--muted);font-size:13px}.admin-card{background:var(--surface);border:1px solid var(--line);border-radius:15px;padding:20px;box-shadow:var(--shadow)}.admin-form{display:flex;gap:10px;align-items:end;flex-wrap:wrap}.admin-field{flex:1;min-width:220px}.admin-field label{display:block;font:9px var(--mono);letter-spacing:1px;color:var(--muted);margin-bottom:8px}.admin-field input{width:100%;height:42px;border:1px solid var(--line);border-radius:9px;background:var(--paper);color:var(--ink);padding:0 12px}.admin-button{border:0;border-radius:9px;background:var(--purple);color:#fff;padding:0 16px;height:42px;font:600 11px var(--sans);cursor:pointer}.admin-button:hover{background:var(--purple-dark)}.admin-button.danger{background:#bd5454}.admin-button.quiet{background:var(--dark-soft)}.admin-status{min-height:20px;margin-top:10px;font-size:11px;color:var(--muted)}.report-list{display:grid;gap:12px;margin-top:20px}.report-item{background:var(--surface);border:1px solid var(--line);border-radius:13px;padding:15px}.report-meta{display:flex;gap:9px;flex-wrap:wrap;font:9px var(--mono);color:var(--muted)}.report-reason{color:#b66b4c;font-weight:600}.report-message{font-size:13px;line-height:1.5;color:var(--ink);margin:10px 0;overflow-wrap:anywhere}.report-author{font:600 11px var(--sans);color:var(--ink)}.report-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:13px}.report-actions .admin-button{height:34px}.empty-admin{padding:34px;text-align:center;color:var(--muted);border:1px dashed var(--line);border-radius:12px;font-size:12px}.admin-disclaimer{color:var(--muted);font-size:11px;line-height:1.6;margin-top:18px}@media(max-width:600px){.admin-wrap{padding:20px 14px}.admin-intro h1{font-size:30px}.admin-form{display:grid}.admin-button{width:100%}}
+  </style>
+  <script type="module" src="admin.js"></script>
+</head>
+<body>
+  <main class="admin-wrap">
+    <header class="admin-top"><div class="admin-brand">yap<span>yard</span> <small style="font:9px var(--mono);color:var(--muted)">MODERATOR DESK</small></div><a class="admin-back" href="./">← BACK TO CHAT</a></header>
+    <section class="admin-intro"><small>PRIVATE COMMUNITY TOOLS</small><h1>Keep the yard friendly.</h1><p>Review reports, hide messages that break the rules and block repeat offenders.</p></section>
+    <section class="admin-card" id="login-card">
+      <form class="admin-form" id="admin-login">
+        <div class="admin-field"><label for="admin-password">MODERATOR PASSWORD</label><input id="admin-password" type="password" autocomplete="current-password" required placeholder="Enter your moderator password"></div>
+        <button class="admin-button" type="submit">Unlock reports ↗</button>
+      </form>
+      <div class="admin-status" id="admin-status" role="status"></div>
+    </section>
+    <section id="reports-section" hidden>
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;margin:24px 0 12px"><strong style="font:600 14px var(--display)">Open reports</strong><button id="logout" class="admin-button quiet" type="button">Lock desk</button></div>
+      <div class="admin-status" id="reports-status"></div>
+      <div class="report-list" id="report-list"></div>
+      <p class="admin-disclaimer">Reports are private. A hide action removes a message from public rooms but preserves the record in the database. Blocking uses the browser's temporary session ID; it is not a substitute for professional moderation or robust identity controls.</p>
+    </section>
+  </main>
+</body>
+</html>
